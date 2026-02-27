@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Open When 🌙</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to top, #1b2a1f, #0f1a13);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+    color: #3b2f1c;
+    overflow: hidden;
+}
+
+/* Stars background */
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.stars span {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #fff8dc;
+    border-radius: 50%;
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%,100% { opacity: 0.2; }
+    50% { opacity: 1; }
+}
+
+.container {
+    position: relative;
+    text-align: center;
+    cursor: pointer;
+}
+
+/* Envelope */
+.envelope {
+    width: 240px;
+    height: 150px;
+    background: #d4a017;
+    border-radius: 8px;
+    position: relative;
+    box-shadow: 0 0 25px rgba(255, 215, 100, 0.5);
+    transition: transform 0.4s ease;
+}
+
+.envelope:hover {
+    transform: scale(1.05);
+}
+
+.flap {
+    position: absolute;
+    top: -85px;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 120px solid transparent;
+    border-right: 120px solid transparent;
+    border-bottom: 85px solid #c8960c;
+    transform-origin: bottom;
+    transition: transform 1s ease;
+}
+
+/* Letter */
+.letter {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 210px;
+    background: #fff3b0;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(255, 240, 180, 0.6);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 1.2s ease;
+}
+
+/* Text */
+.letter p {
+    margin: 0;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+    line-height: 1.5;
+}
+
+/* Open state */
+.open .flap {
+    transform: rotateX(180deg);
+}
+
+.open .letter {
+    max-height: 600px;
+}
+
+.open .letter p {
+    opacity: 1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container" onclick="openEnvelope()">
+    <div class="envelope">
+        <div class="flap"></div>
+    </div>
+
+    <div class="letter">
+        <p>
+            Lovie,
+            Thank you for your never ending understanding and love.
+            If today was heavy, let this be your gentle reminder —  you survived it and you are loved. I hope and pray everyday that your brain stops convincing you that your existence is a burden, Your presence is a gift to everyone! 
+        </p>
+    </div>
+</div>
+
+<script>
+function openEnvelope() {
+    document.querySelector(".container").classList.toggle("open");
+}
+
+/* Generate stars */
+const starsContainer = document.querySelector(".stars");
+for (let i = 0; i < 60; i++) {
+    let star = document.createElement("span");
+    star.style.top = Math.random() * 100 + "%";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    starsContainer.appendChild(star);
+}
+</script>
+
+</body>
+</html>
